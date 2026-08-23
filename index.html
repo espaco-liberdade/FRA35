@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 35: Tecnologia e Internet - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+        
+        /* Dica de Pronúncia */
+        .pronunciation-tip { 
+            background-color: #fffbe6; 
+            border: 1px solid #fde68a; 
+            border-left: 5px solid #f59e0b; 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 1.5rem;
+            border-radius: 12px; 
+        }
+        .pronunciation-tip h4 { color: #b45309; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; margin-top: 0;}
+        .ipa-sound { font-weight: bold; color: #b45309; }
+
+        /* Tabelas Clássicas Otimizadas (Para Gramática) */
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 400px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #d1d5db; padding: 12px; text-align: left; vertical-align: middle; }
+        .grammar-table th { background-color: #dbeafe; color: #1e3a8a; font-weight: 600; }
+        .grammar-table tr:nth-child(even) { background-color: #f3f4f6; }
+
+        /* Botão de Áudio Inline (Para as Tabelas de Gramática) */
+        .inline-audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-left: 6px;
+            color: var(--france-blue);
+            transition: transform 0.2s;
+            padding: 0;
+            vertical-align: middle;
+        }
+        .inline-audio-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Para Frases e Vocabulário)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-right: 10px;
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 4px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Texto e Quiz */
+        .text-container { background-color: #fff; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; line-height: 1.6; margin-bottom: 1.5rem;}
+        .quiz-container { background-color: #f0f5ff; border: 1px solid #93c5fd; padding: 1.5rem; margin-top: 1.5rem; border-radius: 12px; }
+        .quiz-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .quiz-container li { margin-bottom: 1rem; font-weight: 600;}
+        .quiz-container ul { list-style-type: upper-alpha; padding-left: 1.5rem; margin-top: 0.5rem; font-weight: 400;}
+        
+        /* Secção 6: Exercícios */
+        .exercises-container { background-color: #fafafa; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; }
+        .exercises-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .exercises-container li { margin-bottom: 0.8rem; }
+        .fill-in-blank { display: inline-block; width: 100px; border-bottom: 1px solid #999; margin: 0 5px; text-align: center; }
+
+        /* Acordeão (Gabarito) */
+        details { cursor: pointer; margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+        summary { font-weight: 600; color: var(--france-blue); padding-left: 5px; outline: none; }
+        .answer { background-color: #e0f2fe; padding: 1rem; border-radius: 5px; margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;}
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 35</h2>
+            <h1 class="title-font">Tecnologia e Internet</h1>
+            <p><strong>Tema Central:</strong> Discutir o uso de e-mails, aplicações e a vida digital. <br>
+            <strong>Foco Gramatical:</strong> O pronome relativo <code>dont</code>.</p>
+        </header>
+
+        <!-- Secção 2: Aula Gramatical -->
+        <section>
+            <h3 class="section-header"><span>📖</span>Aula Gramatical</h3>
+            
+            <div class="grammar-box">
+                <h4>Subtópico 1: O Pronome Relativo <code>dont</code></h4>
+                <p>O pronome relativo <strong>dont</strong> é extremamente versátil e elegante. A sua função principal é substituir um complemento introduzido pela preposição <strong>de</strong>. Ele pode corresponder a "de que", "do qual", "da qual", "cujo(a)", "de quem".</p>
+                <p>Usa-se <code>dont</code> em três casos principais:</p>
+                
+                <div class="table-wrapper mt-4">
+                    <table class="grammar-table text-left">
+                        <thead>
+                            <tr>
+                                <th>Uso</th>
+                                <th>Explicação</th>
+                                <th>Exemplo Original</th>
+                                <th>Exemplo com <code>dont</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Complemento de um Verbo</strong></td>
+                                <td>O verbo na segunda frase é seguido por <code>de</code>. (Ex: parler <strong>de</strong>, avoir besoin <strong>de</strong>, rêver <strong>de</strong>...)</td>
+                                <td>C'est un sujet. Je parle souvent <strong>de ce sujet</strong>.</td>
+                                <td>C'est un sujet <strong>dont</strong> je parle souvent. <button class="inline-audio-btn text-xs" onclick="playAudio(`C'est un sujet dont je parle souvent.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complemento de um Adjetivo</strong></td>
+                                <td>O adjetivo na segunda frase é seguido por <code>de</code>. (Ex: être fier <strong>de</strong>, être content <strong>de</strong>...)</td>
+                                <td>C'est un résultat. Je suis fier <strong>de ce résultat</strong>.</td>
+                                <td>C'est un résultat <strong>dont</strong> je suis fier. <button class="inline-audio-btn text-xs" onclick="playAudio(`C'est un résultat dont je suis fier.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complemento de um Substantivo (Posse)</strong></td>
+                                <td>Indica posse ou uma relação "de". Corresponde a "cujo(a)".</td>
+                                <td>C'est un ami. J'admire la patience <strong>de cet ami</strong>.</td>
+                                <td>C'est un ami <strong>dont</strong> j'admire la patience. <button class="inline-audio-btn text-xs" onclick="playAudio(`C'est un ami dont j'admire la patience.`)">🔊</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 2: <code>Dont</code> e Expressões de Quantidade</h4>
+                <p><code>Dont</code> também é usado para indicar uma parte de um todo, especialmente com números ou expressões como <code>plusieurs</code>, <code>certains</code>, etc. Nestes casos, corresponde a "dos quais" ou "das quais".</p>
+                
+                <div class="table-wrapper mt-4">
+                     <table class="grammar-table text-left">
+                        <thead>
+                            <tr>
+                                <th>Exemplo Original</th>
+                                <th>Exemplo com <code>dont</code></th>
+                                <th>Tradução</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>J'ai téléchargé plusieurs applications. Trois <strong>de ces applications</strong> sont inutiles.</td>
+                                <td>J'ai téléchargé plusieurs applications, <strong>dont</strong> trois sont inutiles. <button class="inline-audio-btn text-xs" onclick="playAudio(`J'ai téléchargé plusieurs applications, dont trois sont inutiles.`)">🔊</button></td>
+                                <td>Descarreguei várias aplicações, das quais três são inúteis.</td>
+                            </tr>
+                            <tr>
+                                <td>Il a beaucoup d'amis. La plupart <strong>de ses amis</strong> vivent à l'étranger.</td>
+                                <td>Il a beaucoup d'amis, <strong>dont</strong> la plupart vivent à l'étranger. <button class="inline-audio-btn text-xs" onclick="playAudio(`Il a beaucoup d'amis, dont la plupart vivent à l'étranger.`)">🔊</button></td>
+                                <td>Ele tem muitos amigos, dos quais a maioria vive no estrangeiro.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <p class="mt-4 p-3 bg-red-50 border-l-4 border-red-500 rounded text-sm text-gray-800">
+                    <strong><code>Dont</code> vs. <code>Que</code>:</strong> Não confunda <code>dont</code> com <code>que</code>. Se o verbo pede a preposição <code>de</code>, use <code>dont</code>. Se o verbo não pede preposição (objeto direto), use <code>que</code>.
+                    <br> - C'est l'ordinateur <strong>que</strong> j'ai acheté. <button class="inline-audio-btn text-xs" onclick="playAudio(`C'est l'ordinateur que j'ai acheté.`)">🔊</button> (acheter quelque chose)
+                    <br> - C'est l'ordinateur <strong>dont</strong> j'ai besoin. <button class="inline-audio-btn text-xs" onclick="playAudio(`C'est l'ordinateur dont j'ai besoin.`)">🔊</button> (avoir besoin de quelque chose)
+                </p>
+            </div>
+
+            <div class="pronunciation-tip">
+                <h4>💡 Dica de Pronúncia: O Som de <code>dont</code> /dɔ̃/</h4>
+                <p>O <code>dont</code> tem o som nasal <span class="ipa-sound">/ɔ̃/</span>, o mesmo que já vimos em <code>chanson</code>, <code>bon</code> e <code>pont</code>. A boca fica arredondada como para um "o" e o ar passa pelo nariz. O <code>t</code> final é completamente mudo. Pratique para que soe diferente de <code>dans</code> <span class="ipa-sound">/dɑ̃/</span> (som de "an") e <code>d'où</code> <span class="ipa-sound">/du/</span> (som de "u" português).</p>
+            </div>
+        </section>
+
+        <!-- Secção 3: Frases do Tema (Convertidas em Mobile Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>Frases do Tema</h3>
+            <p class="mb-4 text-gray-600">Ouça atentamente a pronúncia de cada frase e tente repetir em voz alta. Clique no botão de áudio 🔊 para escutar a voz nativa.</p>
+
+            <!-- Grupo 1: Usando "dont" -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Expressando Relações com "dont"</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est l'application dont je t'ai parlé hier. <span class="vocab-ipa-word">/sɛ la.pli.ka.sjɔ̃ dɔ̃ ʒə te paʁ.le jɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est l'application dont je t'ai parlé hier.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É a aplicação de que te falei ontem.</div>
+                        <div class="vocab-tip">Pronúncia: sé la-pli-ca-si-on don je tê par-lê i-ér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Voici le site dont j'ai besoin pour mon travail. <span class="vocab-ipa-word">/vwa.si lə sit dɔ̃ ʒe bə.zwɛ̃ puʁ mɔ̃ tʁa.vaj/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Voici le site dont j'ai besoin pour mon travail.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Aqui está o site de que preciso para o meu trabalho.</div>
+                        <div class="vocab-tip">Pronúncia: vuá-si le síte don jê be-zuan pur mon tra-váie</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un outil dont je suis très satisfait. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃.n‿ u.ti dɔ̃ ʒə sɥi tʁɛ sa.tis.fɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un outil dont je suis très satisfait.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma ferramenta com a qual estou muito satisfeito.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan-u-tí don je suí tré sa-tis-fé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai un ami dont le père est informaticien. <span class="vocab-ipa-word">/ʒe ɛ̃.n‿ a.mi dɔ̃ lə pɛʁ ɛ.t‿ ɛ̃.fɔʁ.ma.ti.sjɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai un ami dont le père est informaticien.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho um amigo cujo pai é informático.</div>
+                        <div class="vocab-tip">Pronúncia: jê an-a-mí don le pér é-tan-for-ma-ti-si-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il y a plusieurs nouvelles technologies, dont certaines sont révolutionnaires. <span class="vocab-ipa-word">/il i a ply.zjœʁ nu.vɛl tɛk.nɔ.lɔ.ʒi dɔ̃ sɛʁ.tɛn sɔ̃ ʁe.vɔ.ly.sjɔ.nɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il y a plusieurs nouvelles technologies, dont certaines sont révolutionnaires.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Há várias novas tecnologias, das quais algumas são revolucionárias.</div>
+                        <div class="vocab-tip">Pronúncia: il i á plu-zi-ér nu-véle téc-no-lo-jí, don sér-téne son Rê-vo-lu-si-o-nér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le problème dont tu m'as parlé est enfin résolu. <span class="vocab-ipa-word">/lə pʁɔ.blɛm dɔ̃ ty ma paʁ.le ɛ.t‿ ɑ̃.fɛ̃ ʁe.zɔ.ly/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le problème dont tu m'as parlé est enfin résolu.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O problema de que me falaste está finalmente resolvido.</div>
+                        <div class="vocab-tip">Pronúncia: le pro-bléme don tu má par-lê é-tan-fan Rê-zo-lu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un jeu vidéo dont tout le monde parle en ce moment. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃ ʒø vi.de.o dɔ̃ tu lə mɔ̃d paʁl ɑ̃ sə mɔ.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un jeu vidéo dont tout le monde parle en ce moment.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É um videojogo de que toda a gente fala neste momento.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan jé vi-dê-ô don tu le mônde párle an se mo-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai reçu un e-mail dont je ne comprends pas le contenu. <span class="vocab-ipa-word">/ʒe ʁə.sy ɛ̃.n‿ i.mɛl dɔ̃ ʒə nə kɔ̃.pʁɑ̃ pa lə kɔ̃.tə.ny/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai reçu un e-mail dont je ne comprends pas le contenu.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Recebi um e-mail cujo conteúdo não compreendo.</div>
+                        <div class="vocab-tip">Pronúncia: jê Re-su an-i-méle don je ne com-pran pá le con-te-nu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est une entreprise dont la réputation est excellente. <span class="vocab-ipa-word">/sɛ.t‿ yn ɑ̃.tʁə.pʁiz dɔ̃ la ʁe.py.ta.sjɔ̃ ɛ.t‿ ɛk.sɛ.lɑ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est une entreprise dont la réputation est excellente.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma empresa cuja reputação é excelente.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tun an-tre-príze don la Rê-pu-ta-si-on é-ték-sé-lânte</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il y a beaucoup de fonctionnalités dont je n'ai pas besoin. <span class="vocab-ipa-word">/il i a bo.ku də fɔ̃k.sjɔ.na.li.te dɔ̃ ʒə ne pa bə.zwɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il y a beaucoup de fonctionnalités dont je n'ai pas besoin.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Há muitas funcionalidades de que não preciso.</div>
+                        <div class="vocab-tip">Pronúncia: il i á bô-cu de fonc-si-o-na-li-tê don je nê pá be-zuan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est la mise à jour dont nous discutions hier. <span class="vocab-ipa-word">/sɛ la mi.z‿ a ʒuʁ dɔ̃ nu dis.ky.tjɔ̃ jɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est la mise à jour dont nous discutions hier.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É a atualização de que estávamos a falar ontem.</div>
+                        <div class="vocab-tip">Pronúncia: sé la mí-za júr don nu dis-cu-ti-on i-ér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai un mot de passe dont je me souviens toujours. <span class="vocab-ipa-word">/ʒe ɛ̃ mo də pas dɔ̃ ʒə mə su.vjɛ̃ tu.ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai un mot de passe dont je me souviens toujours.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho uma palavra-passe de que me lembro sempre.</div>
+                        <div class="vocab-tip">Pronúncia: jê an mô de pásse don je me su-vi-an tu-júr</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un ordinateur dont les performances sont incroyables. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃.n‿ ɔʁ.di.na.tœʁ dɔ̃ le pɛʁ.fɔʁ.mɑ̃s sɔ̃.t‿ ɛ̃.kʁwa.jabl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un ordinateur dont les performances sont incroyables.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É um computador cujo desempenho é incrível.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan-or-di-na-tér don lê pér-for-mânse son-tan-cruá-iá-ble</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il existe des applications dont l'utilité est discutable. <span class="vocab-ipa-word">/il‿ ɛɡ.zist de.z‿ a.pli.ka.sjɔ̃ dɔ̃ ly.ti.li.te ɛ dis.ky.tabl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il existe des applications dont l'utilité est discutable.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Existem aplicações cuja utilidade é discutível.</div>
+                        <div class="vocab-tip">Pronúncia: i-lég-zíste dê-za-pli-ca-si-on don lu-ti-li-tê é dis-cu-tá-ble</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le smartphone dont je rêvais est enfin en promotion. <span class="vocab-ipa-word">/lə smaʁt.fɔn dɔ̃ ʒə ʁɛ.vɛ ɛ.t‿ ɑ̃.fɛ̃ ɑ̃ pʁɔ.mo.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le smartphone dont je rêvais est enfin en promotion.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O smartphone com que eu sonhava está finalmente em promoção.</div>
+                        <div class="vocab-tip">Pronúncia: le smárte-fône don je ré-vé é-tan-fan an pro-mo-si-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il a créé un blog dont il est très fier. <span class="vocab-ipa-word">/il a kʁe.e ɛ̃ blɔɡ dɔ̃.t‿ il ɛ tʁɛ fjɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il a créé un blog dont il est très fier.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele criou um blogue do qual tem muito orgulho.</div>
+                        <div class="vocab-tip">Pronúncia: ila crê-ê an blógue don-ti-lé tré fi-ér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Voici la photo dont je t'avais parlé. <span class="vocab-ipa-word">/vwa.si la fɔ.to dɔ̃ ʒə ta.vɛ paʁ.le/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Voici la photo dont je t'avais parlé.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Aqui está a foto de que te tinha falado.</div>
+                        <div class="vocab-tip">Pronúncia: vuá-si la fo-tô don je ta-vé par-lê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le Wi-Fi est un service dont nous ne pouvons plus nous passer. <span class="vocab-ipa-word">/lə wi.fi ɛ.t‿ ɛ̃ sɛʁ.vis dɔ̃ nu nə pu.vɔ̃ ply nu pa.se/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le Wi-Fi est un service dont nous ne pouvons plus nous passer.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O Wi-Fi é um serviço do qual já não podemos prescindir.</div>
+                        <div class="vocab-tip">Pronúncia: le uí-fi é-tan sér-vísse don nu ne pu-von plu nu pa-sê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il a de nombreux abonnés, dont la moitié sont des jeunes. <span class="vocab-ipa-word">/il a də nɔ̃.bʁø.z‿ a.bɔ.ne dɔ̃ la mwa.tje sɔ̃ de ʒœn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il a de nombreux abonnés, dont la moitié sont des jeunes.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele tem numerosos subscritores, dos quais metade são jovens.</div>
+                        <div class="vocab-tip">Pronúncia: ila de non-bré a-bo-nê, don la muá-ti-ê son dê jéne</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est une technologie dont on ne connaît pas encore tous les effets. <span class="vocab-ipa-word">/sɛ.t‿ yn tɛk.nɔ.lɔ.ʒi dɔ̃.t‿ ɔ̃ nə kɔ.nɛ pa.z‿ ɑ̃.kɔʁ tu le.z‿ ɛ.fɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est une technologie dont on ne connaît pas encore tous les effets.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma tecnologia da qual ainda não conhecemos todos os efeitos.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tun téc-no-lo-jí don-ton ne co-né pá-zan-cór tu lê-zé-fé</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 2: Ações com Computadores e Internet -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Ações com Computadores e Internet</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai supprimé tous les messages dont je n'avais plus besoin. <span class="vocab-ipa-word">/ʒe sy.pʁi.me tu le mɛ.saʒ dɔ̃ ʒə na.vɛ ply bə.zwɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai supprimé tous les messages dont je n'avais plus besoin.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Apaguei todas as mensagens de que já não precisava.</div>
+                        <div class="vocab-tip">Pronúncia: jê su-pri-mê tu lê me-sáje don je na-vé plu be-zuan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La manière dont tu utilises ton téléphone est impressionnante. <span class="vocab-ipa-word">/la ma.njɛʁ dɔ̃ ty y.ti.liz tɔ̃ te.le.fɔn ɛ.t‿ ɛ̃.pʁɛ.sjɔ.nɑ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La manière dont tu utilises ton téléphone est impressionnante.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A maneira como tu usas o teu telemóvel é impressionante.</div>
+                        <div class="vocab-tip">Pronúncia: la ma-ni-ér don tu u-ti-líze ton tê-lê-fóne é-tan-pre-si-o-nânte</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le cloud est un espace de stockage dont la capacité est énorme. <span class="vocab-ipa-word">/lə klud ɛ.t‿ ɛ̃.n‿ ɛs.pas də stɔ.kaʒ dɔ̃ la ka.pa.si.te ɛ.t‿ e.nɔʁm/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le cloud est un espace de stockage dont la capacité est énorme.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A nuvem é um espaço de armazenamento cuja capacidade é enorme.</div>
+                        <div class="vocab-tip">Pronúncia: le cláude é-tan-és-passe de sto-cáje don la ca-pa-si-tê é-tê-nórme</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un podcast dont je ne manque aucun épisode. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃ pɔd.kast dɔ̃ ʒə nə mɑ̃k o.kɛ̃.n‿ e.pi.zɔd/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un podcast dont je ne manque aucun épisode.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É um podcast do qual não perco nenhum episódio.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan pod-cáste don je ne mânque ô-can-ê-pi-zóde</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il y a des gens dont la vie privée est trop exposée sur internet. <span class="vocab-ipa-word">/il i a de ʒɑ̃ dɔ̃ la vi pʁi.ve ɛ tʁo.p‿ ɛks.po.ze syʁ ɛ̃.tɛʁ.nɛt/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il y a des gens dont la vie privée est trop exposée sur internet.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Há pessoas cuja vida privada está demasiado exposta na internet.</div>
+                        <div class="vocab-tip">Pronúncia: il i á dê jan don la ví pri-vê é trô-péks-pô-zê sur an-tér-néte</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le chargeur sans fil est un accessoire dont je suis très content. <span class="vocab-ipa-word">/lə ʃaʁ.ʒœʁ sɑ̃ fil ɛ.t‿ ɛ̃.n‿ ak.sɛ.swaʁ dɔ̃ ʒə sɥi tʁɛ kɔ̃.tɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le chargeur sans fil est un accessoire dont je suis très content.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O carregador sem fios é um acessório com o qual estou muito contente.</div>
+                        <div class="vocab-tip">Pronúncia: le xar-jér san file é-tan-ac-se-suár don je suí tré con-tan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est une information dont la source n'est pas fiable. <span class="vocab-ipa-word">/sɛ.t‿ yn ɛ̃.fɔʁ.ma.sjɔ̃ dɔ̃ la suʁs nɛ pa fjabl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est une information dont la source n'est pas fiable.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma informação cuja fonte não é fiável.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tun an-for-ma-si-on don la súrce né pá fi-á-ble</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle a plusieurs tablettes, dont une qu'elle utilise pour dessiner. <span class="vocab-ipa-word">/ɛl a ply.zjœʁ ta.blɛt dɔ̃.t‿ yn kɛl‿ y.ti.liz puʁ dɛ.si.ne/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle a plusieurs tablettes, dont une qu'elle utilise pour dessiner.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela tem vários tablets, dos quais um que ela usa para desenhar.</div>
+                        <div class="vocab-tip">Pronúncia: éla plu-zi-ér ta-bléte, don-tun quél u-ti-líze pur de-si-nê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La protection des données est un sujet dont il faut parler. <span class="vocab-ipa-word">/la pʁɔ.tɛk.sjɔ̃ de dɔ.ne ɛ.t‿ ɛ̃ sy.ʒɛ dɔ̃.t‿ il fo paʁ.le/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La protection des données est un sujet dont il faut parler.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A proteção de dados é um assunto do qual é preciso falar.</div>
+                        <div class="vocab-tip">Pronúncia: la pro-téc-si-on dê do-nê é-tan su-jé don-til fô par-lê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est une console de jeux dont les graphismes sont époustouflants. <span class="vocab-ipa-word">/sɛ.t‿ yn kɔ̃.sɔl də ʒø dɔ̃ le ɡʁa.fism sɔ̃.t‿ e.pus.tu.flɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est une console de jeux dont les graphismes sont époustouflants.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma consola de jogos cujos gráficos são de cortar a respiração.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tun con-sóle de jé don lê gra-fís-me son-tê-pus-tu-flan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 3: Conversas sobre Tecnologia -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Mais Conversas sobre Tecnologia</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un programme dont je me sers tous les jours. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃ pʁɔ.ɡʁam dɔ̃ ʒə mə sɛʁ tu le ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un programme dont je me sers tous les jours.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É um programa que eu uso todos os dias.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan pro-gráme don je me sér tu lê júr</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le bug dont tu parlais a été corrigé dans la nouvelle version. <span class="vocab-ipa-word">/lə bœɡ dɔ̃ ty paʁ.lɛ a e.te kɔ.ʁi.ʒe dɑ̃ la nu.vɛl vɛʁ.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le bug dont tu parlais a été corrigé dans la nouvelle version.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O bug de que falavas foi corrigido na nova versão.</div>
+                        <div class="vocab-tip">Pronúncia: le bégue don tu par-lé á ê-tê co-Ri-jê dan la nu-véle vér-si-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est un film dont j'ai oublié le titre. <span class="vocab-ipa-word">/sɛ.t‿ ɛ̃ film dɔ̃ ʒe u.bli.je lə titʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est un film dont j'ai oublié le titre.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É um filme de cujo título me esqueci.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tan filme don jê u-bli-ê le tí-tre</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Voici le nom du logiciel dont vous aurez besoin. <span class="vocab-ipa-word">/vwa.si lə nɔ̃ dy lɔ.ʒi.sjɛl dɔ̃ vu.z‿ o.ʁe bə.zwɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Voici le nom du logiciel dont vous aurez besoin.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Aqui está o nome do software de que precisará.</div>
+                        <div class="vocab-tip">Pronúncia: vuá-si le non du lo-ji-si-éle don vu-zô-Rê be-zuan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est une imprimante dont je ne suis pas du tout content. <span class="vocab-ipa-word">/sɛ.t‿ yn ɛ̃.pʁi.mɑ̃t dɔ̃ ʒə nə sɥi pa dy tu kɔ̃.tɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est une imprimante dont je ne suis pas du tout content.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É uma impressora da qual não estou nada contente.</div>
+                        <div class="vocab-tip">Pronúncia: sé-tun an-pri-mânte don je ne suí pá du tu con-tan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les réseaux sociaux sont un sujet dont on discute beaucoup. <span class="vocab-ipa-word">/le ʁe.zo sɔ.sjo sɔ̃.t‿ ɛ̃ sy.ʒɛ dɔ̃.t‿ ɔ̃ dis.kyt bo.ku/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les réseaux sociaux sont un sujet dont on discute beaucoup.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">As redes sociais são um assunto do qual se discute muito.</div>
+                        <div class="vocab-tip">Pronúncia: lê Rê-zô so-si-ô son-tan su-jé don-ton dis-cúte bô-cu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai plusieurs chargeurs, dont un qui est cassé. <span class="vocab-ipa-word">/ʒe ply.zjœʁ ʃaʁ.ʒœʁ dɔ̃.t‿ ɛ̃ ki ɛ ka.se/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai plusieurs chargeurs, dont un qui est cassé.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho vários carregadores, dos quais um está partido.</div>
+                        <div class="vocab-tip">Pronúncia: jê plu-zi-ér xar-jér, don-tan qui é ca-sê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">C'est la raison pour laquelle je préfère cet appareil. <span class="vocab-ipa-word">/sɛ la ʁɛ.zɔ̃ puʁ la.kɛl ʒə pʁe.fɛʁ sɛ.t‿ a.pa.ʁɛj/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`C'est la raison pour laquelle je préfère cet appareil.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">É a razão pela qual prefiro este aparelho.</div>
+                        <div class="vocab-tip">Pronúncia: sé la Rê-zon pur la-quél je pre-fér sé-ta-pa-Réie</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La vitesse dont cet ordinateur est capable est impressionnante. <span class="vocab-ipa-word">/la vi.tɛs dɔ̃ sɛ.t‿ ɔʁ.di.na.tœʁ ɛ ka.pabl ɛ.t‿ ɛ̃.pʁɛ.sjɔ.nɑ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La vitesse dont cet ordinateur est capable est impressionnante.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A velocidade de que este computador é capaz é impressionante.</div>
+                        <div class="vocab-tip">Pronúncia: la vi-tésse don sé-tor-di-na-tér é ca-pá-ble é-tan-pre-si-o-nânte</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 4: Texto e Quiz -->
+        <section>
+            <h3 class="section-header"><span>✍️</span>Texto e Quiz</h3>
+            <div class="text-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-gray-200 pb-2">La Technologie dont nous dépendons</h4>
+                <p class="text-gray-700">
+                    Aujourd'hui, il est difficile d'imaginer une vie sans internet, un outil dont nous sommes devenus complètement dépendants. Je me souviens d'une époque où il n'y avait pas de smartphones. J'avais un vieil ordinateur dont l'écran était tout petit et dont la connexion faisait un bruit étrange. C'était un appareil dont je me servais principalement pour mes devoirs.
+                </p>
+                <p class="text-gray-700 mt-4">
+                    Maintenant, tout a changé. J'ai un smartphone dont je suis très contente. Il a de nombreuses applications, dont plusieurs que j'utilise tous les jours pour le travail et les loisirs. J'ai aussi une tablette dont j'admire le design. C'est l'appareil que je préfère pour lire. Cependant, il y a des aspects négatifs. La vie privée est un sujet dont il faut se préoccuper. Les réseaux sociaux, dont certains sont très addictifs, peuvent prendre beaucoup de notre temps.
+                </p>
+                <p class="text-gray-700 mt-4">
+                    L'autre jour, mon Wi-Fi est tombé en panne. C'est un problème dont j'ai horreur ! J'ai appelé le service client, dont l'efficacité n'est pas toujours la meilleure qualité. J'ai dû expliquer mon problème à trois personnes différentes. Heureusement, ils ont fini par trouver la solution. Cela montre bien à quel point nous avons besoin de cette technologie dont la présence est constante dans nos vies.
+                </p>
+            </div>
+            
+            <div class="quiz-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-blue-200 pb-2">Quiz de Compreensão</h4>
+                <ol>
+                    <li>De quel appareil l'auteur se servait-il principalement pour ses devoirs dans le passé ?
+                        <ul><li>A) D'une tablette moderne.</li><li>B) D'un vieux smartphone.</li><li>C) D'un vieil ordinateur avec un petit écran.</li></ul>
+                    </li>
+                    <li class="mt-4">Quel est l'appareil que l'auteur préfère pour lire ?
+                        <ul><li>A) Son smartphone.</li><li>B) Sa tablette.</li><li>C) Son ordinateur.</li></ul>
+                    </li>
+                    <li class="mt-4">Quel est le problème dont l'auteur a horreur ?
+                        <ul><li>A) Une batterie de téléphone vide.</li><li>B) Une panne de Wi-Fi.</li><li>C) Une application qui ne fonctionne pas.</li></ul>
+                    </li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito do Quiz</summary>
+                    <div class="answer">1-C, 2-B, 3-B</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Secção 5: Vocabulário da Aula (Convertido para Cards Mobile) -->
+        <section>
+            <h3 class="section-header"><span>📚</span>Vocabulário da Aula</h3>
+            
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'application (f) <span class="vocab-ipa-word">/la.pli.ka.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'application`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A aplicação</div>
+                        <div class="vocab-tip">Pronúncia: la-pli-ca-si-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le logiciel <span class="vocab-ipa-word">/lə lɔ.ʒi.sjɛl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le logiciel`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O software</div>
+                        <div class="vocab-tip">Pronúncia: le lo-ji-si-éle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les réseaux sociaux <span class="vocab-ipa-word">/le ʁe.zo sɔ.sjo/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les réseaux sociaux`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">As redes sociais</div>
+                        <div class="vocab-tip">Pronúncia: lê Rê-zô so-si-ô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Un e-mail / Un courriel <span class="vocab-ipa-word">/ɛ̃ ku.ʁjɛl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Un courriel`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Um e-mail</div>
+                        <div class="vocab-tip">Pronúncia: an cu-Ri-éle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le mot de passe <span class="vocab-ipa-word">/lə mo də pas/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le mot de passe`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A palavra-passe</div>
+                        <div class="vocab-tip">Pronúncia: le mô de pásse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le fichier <span class="vocab-ipa-word">/lə fi.ʃje/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le fichier`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O ficheiro</div>
+                        <div class="vocab-tip">Pronúncia: le fi-xi-ê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Télécharger <span class="vocab-ipa-word">/te.le.ʃaʁ.ʒe/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Télécharger`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Descarregar</div>
+                        <div class="vocab-tip">Pronúncia: tê-lê-xar-jê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Installer <span class="vocab-ipa-word">/ɛ̃s.ta.le/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Installer`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Instalar</div>
+                        <div class="vocab-tip">Pronúncia: an-sta-lê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Se connecter <span class="vocab-ipa-word">/sə kɔ.nɛk.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Se connecter`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ligar-se / Conectar-se</div>
+                        <div class="vocab-tip">Pronúncia: se co-nec-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Se déconnecter <span class="vocab-ipa-word">/sə de.kɔ.nɛk.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Se déconnecter`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Desligar-se</div>
+                        <div class="vocab-tip">Pronúncia: se dê-co-nec-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Une mise à jour <span class="vocab-ipa-word">/yn mi.z‿ a ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Une mise à jour`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Uma atualização</div>
+                        <div class="vocab-tip">Pronúncia: un mí-za júr</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Un bug <span class="vocab-ipa-word">/ɛ̃ bœɡ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Un bug`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Um erro / bug</div>
+                        <div class="vocab-tip">Pronúncia: an bégue</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le Wi-Fi <span class="vocab-ipa-word">/lə wi.fi/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le Wi-Fi`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O Wi-Fi</div>
+                        <div class="vocab-tip">Pronúncia: le uí-fi</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">En ligne <span class="vocab-ipa-word">/ɑ̃ liɲ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`En ligne`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Online / Em linha</div>
+                        <div class="vocab-tip">Pronúncia: an lí-nhe</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le clavier <span class="vocab-ipa-word">/lə kla.vje/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le clavier`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O teclado</div>
+                        <div class="vocab-tip">Pronúncia: le cla-vi-ê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'écran (m) <span class="vocab-ipa-word">/le.kʁɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'écran`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O ecrã</div>
+                        <div class="vocab-tip">Pronúncia: lê-cran</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Cliquer <span class="vocab-ipa-word">/kli.ke/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Cliquer`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Clicar</div>
+                        <div class="vocab-tip">Pronúncia: cli-quê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Naviguer / Surfer <span class="vocab-ipa-word">/na.vi.ɡe/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Naviguer`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Navegar</div>
+                        <div class="vocab-tip">Pronúncia: na-vi-guê / sur-fê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Un compte <span class="vocab-ipa-word">/ɛ̃ kɔ̃t/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Un compte`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Uma conta (de utilizador)</div>
+                        <div class="vocab-tip">Pronúncia: an cônte</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Un profil <span class="vocab-ipa-word">/ɛ̃ pʁɔ.fil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Un profil`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Um perfil</div>
+                        <div class="vocab-tip">Pronúncia: an pro-fíle</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 6: Exercícios Práticos -->
+        <section>
+            <h3 class="section-header"><span>✏️</span>Exercícios Práticos</h3>
+            <div class="exercises-container">
+                <p class="mb-4">Junte as duas frases usando o pronome relativo <code>dont</code>.</p>
+                <ol class="list-decimal pl-5 space-y-4">
+                    <li>C'est un film. J'ai entendu parler de ce film. -> C'est le film <span class="fill-in-blank"></span> j'ai entendu parler.</li>
+                    <li>Il a un nouveau téléphone. Il est très content de ce téléphone. -> Il a un nouveau téléphone <span class="fill-in-blank"></span> il est très content.</li>
+                    <li>J'ai des amis. Les parents de ces amis sont musiciens. -> J'ai des amis <span class="fill-in-blank"></span> les parents sont musiciens.</li>
+                    <li>C'est une histoire. Je me souviens très bien de cette histoire. -> C'est une histoire <span class="fill-in-blank"></span> je me souviens très bien.</li>
+                    <li>Elle m'a montré des photos. Je suis le personnage principal de ces photos. -> Elle m'a montré des photos <span class="fill-in-blank"></span> je suis le personnage principal.</li>
+                    <li>C'est le livre. J'ai besoin de ce livre pour mes études. -> C'est le livre <span class="fill-in-blank"></span> j'ai besoin pour mes études.</li>
+                    <li>Voici l'ordinateur. Le clavier de cet ordinateur est cassé. -> Voici l'ordinateur <span class="fill-in-blank"></span> le clavier est cassé.</li>
+                    <li>Il y a 10 applications, et trois de ces applications sont payantes. -> Il y a 10 applications, <span class="fill-in-blank"></span> trois sont payantes.</li>
+                    <p class="mt-4">Agora, escolha entre <code>qui</code>, <code>que</code>, <code>où</code> e <code>dont</code>.</p>
+                    <li>C'est le café <span class="fill-in-blank"></span> nous allons tous les jours.</li>
+                    <li>C'est un café <span class="fill-in-blank"></span> sert un excellent expresso.</li>
+                    <li>Le café <span class="fill-in-blank"></span> je préfère est celui-ci.</li>
+                    <li>Voilà un sujet <span class="fill-in-blank"></span> je ne connais rien.</li>
+                    <li>C'est le moment <span class="fill-in-blank"></span> tout bascule.</li>
+                    <li>Le plat <span class="fill-in-blank"></span> est servi aujourd'hui est délicieux.</li>
+                    <li>Le plat <span class="fill-in-blank"></span> le chef est le plus fier est la spécialité de la maison.</li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito dos Exercícios</summary>
+                    <div class="answer">
+                        1. dont | 2. dont | 3. dont | 4. dont | 5. dont | 6. dont | 7. dont | 8. dont | 9. où | 10. qui | 11. que | 12. dont | 13. où | 14. qui | 15. dont
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <!-- Secção 7: Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Conclusão e Como Continuar a Aprender</h3>
+            <div class="grammar-box">
+                <p><strong>Félicitations !</strong> Completou a Aula 35 e dominou o pronome <code>dont</code>, uma das ferramentas mais elegantes da língua francesa. Saber usá-lo corretamente para expressar posse, dependência ou para falar de uma parte de um todo irá elevar a sua fluidez e precisão a um novo patamar, muito próximo do de um falante nativo.</p>
+                
+                <h4 class="mt-4 mb-2 text-xl font-bold">Dicas para praticar:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>Pense "de quoi / de qui":</strong> Sempre que quiser ligar duas frases, pergunte-se se a segunda contém a preposição <code>de</code>. Se sim, <code>dont</code> é provavelmente a resposta. "C'est un livre. Je te parle <strong>de</strong> ce livre." → "C'est le livre <strong>dont</strong> je te parle."</li>
+                    <li><strong>Descreva as suas Coisas:</strong> Olhe para os seus objetos e descreva-os usando <code>dont</code>. "J'ai un téléphone <strong>dont</strong> la batterie est vieille." "J'ai un ordinateur <strong>dont</strong> je suis très content."</li>
+                    <li><strong>Crie Listas:</strong> Fale sobre os seus amigos, filmes ou livros favoritos. "J'ai lu cinq livres ce mois-ci, <strong>dont</strong> deux étaient des romans policiers."</li>
+                </ul>
+                <p class="mt-4 text-center">Na próxima aula, vamos abordar um tema muito útil para resolver problemas do dia a dia: como <strong>fazer reclamações educadas e solicitar ajuda</strong>. <strong class="fr-blue-text">Continue o bom trabalho !</strong></p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula 35</p>
+            <div class="footer-line">
+                <div class="w-1/3 fr-blue-bg"></div>
+                <div class="w-1/3 bg-white"></div>
+                <div class="w-1/3 fr-red-bg"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a technologie de áudio não é suportada no seu navegador. Tente utiliser le Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
